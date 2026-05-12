@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aiRA Design System · v1.1 · Phase 1</title>
+<meta name="description" content="aiRA Design System — accessibility-first, WCAG AA+, Light + Dark parity, built on Roboto.">
+<style>
+/* ============================================================
+   aiRA DESIGN SYSTEM — single-file build
+   Tokens + components, light + dark, self-contained.
+   ============================================================ */
+
+/* ──────────────────────────────────────────────────────────────
+   1 · PRIMITIVE PALETTE
+   ────────────────────────────────────────────────────────────── */
+:root {
+  --slate-25:#FBFCFD;  --slate-50:#F6F8FA;   --slate-100:#EEF1F4; --slate-200:#E2E6EB;
+  --slate-300:#C9D0D9; --slate-400:#9AA4B2;  --slate-500:#6B7785; --slate-600:#4D5867;
+  --slate-700:#364152; --slate-800:#1F2937;  --slate-900:#111827; --slate-950:#0A0F1A;
+
+  --indigo-50:#EEF0FF;  --indigo-100:#DDE0FF; --indigo-200:#BAC1FF; --indigo-300:#8E97FF;
+  --indigo-400:#6268FF; --indigo-500:#4A50EF; --indigo-600:#3438C9; --indigo-700:#252AA0;
+  --indigo-800:#1B2078; --indigo-900:#121757;
+
+  --violet-50:#F4EEFF; --violet-100:#E6DAFF; --violet-200:#CDB5FF; --violet-300:#B08CFF;
+  --violet-400:#8E61F2; --violet-500:#6E40D9; --violet-600:#5A2FB8; --violet-700:#46248F;
+
+  --azure-50:#E8EEFF; --azure-100:#CCD8FF; --azure-200:#9AB1FB; --azure-300:#6F8DF1;
+  --azure-400:#4A6FE0; --azure-500:#3257CC; --azure-600:#2845A6; --azure-700:#1E3582; --azure-800:#15265E;
+
+  --sky-50:#E6F1FF; --sky-100:#C7E1FF; --sky-200:#8EC1FF; --sky-300:#5EA8FF;
+  --sky-400:#3BA7FF; --sky-500:#1564CC; --sky-600:#114DA0; --sky-700:#0D3C7E;
+
+  --green-50:#E7F6EC;  --green-100:#C6EAD2; --green-200:#8FD7A6; --green-300:#4FBE76;
+  --green-400:#2A9D55; --green-500:#1F7A42; --green-600:#185C32; --green-700:#103E22;
+
+  --amber-50:#FFF6E0;  --amber-100:#FFE5A8; --amber-200:#FFCB60; --amber-300:#E89B1A;
+  --amber-400:#B97300; --amber-500:#8A5500; --amber-600:#5C3800;
+
+  --red-50:#FFECEC;  --red-100:#FFCFCF; --red-200:#FF9C9C; --red-300:#F55959;
+  --red-400:#D92D2D; --red-500:#B11E1E; --red-600:#8A1414;
+
+  --info-50:#E5F1FB; --info-100:#BFDCF5; --info-200:#6FB0E5; --info-300:#2E81C7; --info-400:#1F6AAA;
+
+  --aira-grad: linear-gradient(90deg, #6268FF 0%, #3BA7FF 100%);
+  --grad-l1:   linear-gradient(90deg, #8E97FF 0%, #5EA8FF 100%);
+  --grad-light:linear-gradient(90deg, #DDE0FF 0%, #C7E1FF 100%);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   2 · SEMANTIC TOKENS — LIGHT
+   ────────────────────────────────────────────────────────────── */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas:var(--slate-50); --bg-surface:#FFFFFF; --bg-surface-alt:var(--slate-25);
+  --bg-sunken:var(--slate-100); --bg-overlay:rgba(17,24,39,0.48);
+  --bg-hover:var(--slate-100); --bg-pressed:var(--slate-200); --bg-selected:var(--indigo-50);
+  --bg-disabled:var(--slate-100);
+  --bg-brand-subtle:var(--indigo-50); --bg-brand:var(--indigo-600);
+  --bg-brand-hover:var(--indigo-700); --bg-brand-pressed:var(--indigo-800);
+  --bg-accent-subtle:var(--violet-50); --bg-accent:var(--violet-500);
+
+  --text-primary:var(--slate-900); --text-secondary:var(--slate-700);
+  --text-tertiary:var(--slate-500); --text-helper:var(--slate-500);
+  --text-placeholder:var(--slate-400); --text-disabled:var(--slate-400);
+  --text-on-brand:#FFFFFF; --text-link:var(--indigo-600); --text-link-hover:var(--indigo-700);
+  --text-accent:var(--violet-600);
+
+  --border-subtle:var(--slate-100); --border-default:var(--slate-200);
+  --border-strong:var(--slate-300); --border-focus:var(--indigo-600); --border-danger:var(--red-400);
+
+  --status-success-bg:var(--green-50);  --status-success-text:var(--green-600);
+  --status-warning-bg:var(--amber-50);  --status-warning-text:var(--amber-500);
+  --status-danger-bg:var(--red-50);     --status-danger-text:var(--red-500);
+  --status-info-bg:var(--info-50);      --status-info-text:var(--info-400);
+  --status-neutral-bg:var(--slate-100); --status-neutral-text:var(--slate-700);
+  --status-brand-bg:var(--indigo-50);   --status-brand-text:var(--indigo-700);
+
+  --btn-primary-bg:var(--indigo-600); --btn-primary-bg-hover:var(--indigo-700);
+  --btn-primary-bg-press:var(--indigo-800); --btn-primary-text:#FFFFFF;
+  --btn-secondary-bg:#FFFFFF; --btn-secondary-bg-hover:var(--slate-50);
+  --btn-secondary-bg-press:var(--slate-100); --btn-secondary-text:var(--slate-900);
+  --btn-secondary-border:var(--slate-300);
+  --btn-tertiary-bg-hover:var(--slate-100); --btn-tertiary-text:var(--slate-700);
+  --btn-danger-bg:var(--red-400); --btn-danger-bg-hover:var(--red-500); --btn-danger-text:#FFFFFF;
+
+  --viz-1:var(--indigo-500); --viz-2:var(--sky-400); --viz-3:var(--green-400);
+  --viz-4:var(--amber-300); --viz-5:var(--violet-500); --viz-6:#B8528B;
+  --viz-grid:var(--slate-200); --viz-baseline:var(--slate-300);
+
+  --cat-whatsapp:var(--green-400); --cat-push:var(--indigo-500); --cat-email:var(--sky-400);
+  --cat-inapp:var(--violet-500); --cat-sms:#E07B2A; --cat-web:var(--slate-400);
+
+  --seq-1:var(--indigo-50);  --seq-2:var(--indigo-100); --seq-3:var(--indigo-200);
+  --seq-4:var(--indigo-400); --seq-5:var(--indigo-600); --seq-6:var(--indigo-800);
+
+  --div-neg-3:var(--red-500); --div-neg-2:var(--red-300); --div-neg-1:var(--red-100);
+  --div-zero:var(--slate-50); --div-pos-1:var(--green-100); --div-pos-2:var(--green-300); --div-pos-3:var(--green-500);
+
+  --delta-positive:var(--green-500); --delta-negative:#C2410C;
+
+  --shadow-xs:0 1px 2px rgba(17,24,39,.06);
+  --shadow-sm:0 1px 3px rgba(17,24,39,.08),0 1px 2px rgba(17,24,39,.04);
+  --shadow-md:0 4px 8px -2px rgba(17,24,39,.10),0 2px 4px -2px rgba(17,24,39,.06);
+  --shadow-lg:0 12px 24px -6px rgba(17,24,39,.14),0 4px 8px -4px rgba(17,24,39,.08);
+  --shadow-focus:0 0 0 3px rgba(52,56,201,.32);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   3 · SEMANTIC TOKENS — DARK
+   ────────────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas:#0B1220; --bg-surface:#131B2C; --bg-surface-alt:#182135; --bg-sunken:#0A101C;
+  --bg-overlay:rgba(0,0,0,.60); --bg-hover:#1C2640; --bg-pressed:#243054;
+  --bg-selected:#1F2A55; --bg-disabled:#1A2238;
+  --bg-brand-subtle:#1F2A55; --bg-brand:var(--indigo-400);
+  --bg-brand-hover:var(--indigo-300); --bg-brand-pressed:var(--indigo-200);
+  --bg-accent-subtle:#2A1A4D; --bg-accent:var(--violet-300);
+
+  --text-primary:#F4F6FA; --text-secondary:#C8CFDB; --text-tertiary:#94A0B4;
+  --text-helper:#94A0B4; --text-placeholder:#6B7785; --text-disabled:#5A6678;
+  --text-on-brand:#0A0F1A; --text-link:var(--indigo-300); --text-link-hover:var(--indigo-200);
+  --text-accent:var(--violet-200);
+
+  --border-subtle:#1F2940; --border-default:#2A3654; --border-strong:#3A4870;
+  --border-focus:var(--indigo-300); --border-danger:var(--red-300);
+
+  --status-success-bg:#0E2E1B;  --status-success-text:#6FD995;
+  --status-warning-bg:#2E2310;  --status-warning-text:#F0B95B;
+  --status-danger-bg:#2E1010;   --status-danger-text:#F58B8B;
+  --status-info-bg:#0F2238;     --status-info-text:#7DBEEC;
+  --status-neutral-bg:#1C2640;  --status-neutral-text:#C8CFDB;
+  --status-brand-bg:#1F2A55;    --status-brand-text:#BCC4FF;
+
+  --btn-primary-bg:var(--indigo-500); --btn-primary-bg-hover:var(--indigo-400);
+  --btn-primary-text:#FFFFFF;
+  --btn-secondary-bg:#182135; --btn-secondary-bg-hover:#1C2640;
+  --btn-secondary-text:#F4F6FA; --btn-secondary-border:#3A4870;
+  --btn-tertiary-bg-hover:#1C2640; --btn-tertiary-text:#C8CFDB;
+  --btn-danger-bg:var(--red-400); --btn-danger-bg-hover:var(--red-300);
+
+  --viz-1:var(--indigo-300); --viz-2:var(--sky-300); --viz-3:var(--green-300);
+  --viz-4:var(--amber-200); --viz-5:var(--violet-300); --viz-6:#E08AB7;
+  --viz-grid:#2A3654; --viz-baseline:#3A4870;
+
+  --cat-whatsapp:var(--green-300); --cat-push:var(--indigo-300); --cat-email:var(--sky-300);
+  --cat-inapp:var(--violet-300); --cat-sms:#FB923C; --cat-web:var(--slate-400);
+
+  --seq-1:#1A2238; --seq-2:#1F2A55; --seq-3:#252AA0;
+  --seq-4:var(--indigo-500); --seq-5:var(--indigo-300); --seq-6:var(--indigo-100);
+
+  --div-neg-3:var(--red-300); --div-neg-2:#F58B8B; --div-neg-1:#5A1818;
+  --div-zero:#1C2640; --div-pos-1:#143524; --div-pos-2:var(--green-300); --div-pos-3:#6FD995;
+
+  --delta-positive:#6FD995; --delta-negative:#FB923C;
+
+  --shadow-xs:0 1px 2px rgba(0,0,0,.40);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.30);
+  --shadow-md:0 4px 8px -2px rgba(0,0,0,.55),0 2px 4px -2px rgba(0,0,0,.35);
+  --shadow-lg:0 12px 24px -6px rgba(0,0,0,.65),0 4px 8px -4px rgba(0,0,0,.45);
+  --shadow-focus:0 0 0 3px rgba(149,161,255,.40);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   4 · TYPE · SPACING · RADIUS · MOTION
+   ────────────────────────────────────────────────────────────── */
+:root {
+  --font-sans: 'Roboto','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono: ui-monospace,'SF Mono','Roboto Mono',Menlo,Consolas,monospace;
+
+  --t-display-lg: 500 40px/48px var(--font-sans);
+  --t-display-md: 500 32px/40px var(--font-sans);
+  --t-h1: 500 28px/36px var(--font-sans);
+  --t-h2: 500 22px/30px var(--font-sans);
+  --t-h3: 500 18px/26px var(--font-sans);
+  --t-h4: 500 16px/24px var(--font-sans);
+  --t-body-lg:  400 16px/26px var(--font-sans);
+  --t-body-md:  400 14px/22px var(--font-sans);
+  --t-body-sm:  400 13px/20px var(--font-sans);
+  --t-label-lg: 500 15px/22px var(--font-sans);
+  --t-label-md: 500 14px/20px var(--font-sans);
+  --t-label-sm: 500 12px/16px var(--font-sans);
+  --t-caption:  400 12px/16px var(--font-sans);
+  --t-overline: 500 11px/16px var(--font-sans);
+  --t-code:     400 13px/20px var(--font-mono);
+
+  --sp-0:0; --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px; --sp-20:80px;
+
+  --radius-xs:4px; --radius-sm:6px; --radius-md:8px; --radius-lg:12px;
+  --radius-xl:16px; --radius-2xl:20px; --radius-pill:999px; --radius-circle:50%;
+
+  --motion-fast:120ms cubic-bezier(.4,0,.2,1);
+  --motion-base:200ms cubic-bezier(.4,0,.2,1);
+  --motion-slow:320ms cubic-bezier(.4,0,.2,1);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   5 · BASELINE
+   ────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font: var(--t-body-md);
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+:where(button,a,input,textarea,select,[role="button"],[tabindex]):focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+code { font: var(--t-code); background: var(--bg-sunken); padding: 2px 5px; border-radius: 4px; }
+
+/* ──────────────────────────────────────────────────────────────
+   6 · LAYOUT — TOP BAR + SIDEBAR + CONTENT
+   ────────────────────────────────────────────────────────────── */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  height: 56px; display: flex; align-items: center; gap: var(--sp-4);
+  padding: 0 var(--sp-6); background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-default);
+}
+.brand {
+  display: flex; align-items: center; gap: var(--sp-3); font: var(--t-label-lg); color: var(--text-primary);
+  text-decoration: none;
+}
+.brand .mark {
+  width: 28px; height: 28px; border-radius: var(--radius-md); background: var(--aira-grad);
+  display: grid; place-items: center; color: #fff; font: 500 13px/1 var(--font-sans);
+}
+.top .ver { font: var(--t-caption); color: var(--text-tertiary); margin-left: var(--sp-2); }
+.top .spacer { flex: 1; }
+.top .controls { display: flex; gap: var(--sp-2); }
+.top .controls button {
+  height: 32px; padding: 0 var(--sp-3); border-radius: var(--radius-md);
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  color: var(--text-secondary); font: var(--t-label-sm); cursor: pointer;
+}
+.top .controls button.active { background: var(--bg-selected); border-color: var(--border-focus); color: var(--text-link); }
+
+.layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 56px); }
+.side {
+  border-inline-end: 1px solid var(--border-default);
+  padding: var(--sp-6) var(--sp-4); background: var(--bg-surface);
+  font: var(--t-body-sm);
+  position: sticky; top: 56px; align-self: start; max-height: calc(100vh - 56px); overflow-y: auto;
+}
+.side .group { margin-bottom: var(--sp-5); }
+.side .group h6 {
+  margin: 0 0 var(--sp-2) 0; font: var(--t-overline);
+  letter-spacing: .08em; color: var(--text-tertiary); text-transform: uppercase;
+}
+.side a {
+  display: block; padding: 6px 8px; border-radius: var(--radius-sm);
+  color: var(--text-secondary); text-decoration: none;
+}
+.side a:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+.main { padding: var(--sp-8) var(--sp-10); max-width: 1100px; }
+.section { margin-bottom: var(--sp-16); scroll-margin-top: 72px; }
+.section > h1 { font: var(--t-display-md); margin: 0 0 var(--sp-2) 0; letter-spacing: -.015em; }
+.section > p.lede { font: var(--t-body-lg); color: var(--text-secondary); margin: 0 0 var(--sp-6) 0; max-width: 720px; }
+.section h2 { font: var(--t-h2); margin: var(--sp-8) 0 var(--sp-4) 0; letter-spacing: -.005em; }
+.section h3 { font: var(--t-h3); margin: var(--sp-6) 0 var(--sp-3) 0; }
+.section p { color: var(--text-secondary); max-width: 720px; }
+
+/* ──────────────────────────────────────────────────────────────
+   7 · TOKEN-CHIP / PANEL / TABLE
+   ────────────────────────────────────────────────────────────── */
+.ramp { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.ramp .chip {
+  width: 116px; height: 96px;
+  border-radius: var(--radius-md);
+  padding: var(--sp-3); display: flex; flex-direction: column; justify-content: flex-end;
+  border: 1px solid rgba(0,0,0,.08); font: var(--t-label-sm);
+}
+.ramp .chip .name { display: block; }
+.ramp .chip .hex { display: block; font: var(--t-caption); opacity: .75; margin-top: 2px; }
+
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--sp-3); }
+.swatch-grid .sw {
+  height: 96px; border-radius: var(--radius-md); padding: var(--sp-3);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  border: 1px solid rgba(0,0,0,.08); font: var(--t-label-sm);
+}
+.swatch-grid .sw .name { display: block; }
+.swatch-grid .sw .meta { display: block; font: var(--t-caption); opacity: .75; margin-top: 2px; }
+
+.grad-strip {
+  height: 60px; border-radius: var(--radius-md); margin-bottom: var(--sp-4);
+  border: 1px solid var(--border-default);
+}
+
+.props {
+  width: 100%; border-collapse: collapse; font: var(--t-body-sm);
+  border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow: hidden;
+  margin-bottom: var(--sp-4);
+}
+.props th, .props td { padding: var(--sp-3) var(--sp-4); text-align: start; vertical-align: top; border-bottom: 1px solid var(--border-subtle); }
+.props th { background: var(--bg-sunken); font: var(--t-label-md); color: var(--text-secondary); }
+.props tbody tr:last-child td { border-bottom: 0; }
+.props code { font-size: 12px; }
+
+.panel {
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg); padding: var(--sp-6); margin-bottom: var(--sp-4);
+}
+.panel-stack { display: flex; flex-direction: column; gap: var(--sp-4); }
+.panel-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+
+.do-dont {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin-bottom: var(--sp-4);
+}
+.do-dont .card-vd {
+  border: 1px solid var(--border-default); border-radius: var(--radius-md);
+  padding: var(--sp-4); background: var(--bg-surface);
+}
+.do-dont .lab {
+  display: inline-block; font: var(--t-overline); letter-spacing: .08em;
+  padding: 2px 8px; border-radius: var(--radius-pill); margin-bottom: var(--sp-2);
+}
+.do-dont .do .lab { background: var(--status-success-bg); color: var(--status-success-text); }
+.do-dont .dont .lab { background: var(--status-danger-bg); color: var(--status-danger-text); }
+.do-dont p { margin: 0; color: var(--text-secondary); }
+
+/* ──────────────────────────────────────────────────────────────
+   8 · COMPONENTS · BUTTON
+   ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  border: 1px solid transparent; border-radius: var(--radius-md);
+  font: var(--t-label-md); cursor: pointer; user-select: none;
+  transition: background var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast), box-shadow var(--motion-fast);
+  padding: var(--sp-2) var(--sp-4); min-height: 36px;
+}
+.btn--sm { padding: 4px var(--sp-3); min-height: 28px; font: var(--t-label-sm); }
+.btn--lg { padding: var(--sp-3) var(--sp-5); min-height: 44px; font: var(--t-label-lg); }
+.btn--primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+.btn--primary:hover { background: var(--btn-primary-bg-hover); }
+.btn--primary:active { background: var(--btn-primary-bg-press); }
+.btn--secondary {
+  background: var(--btn-secondary-bg); color: var(--btn-secondary-text);
+  border-color: var(--btn-secondary-border);
+}
+.btn--secondary:hover { background: var(--btn-secondary-bg-hover); }
+.btn--tertiary {
+  background: transparent; color: var(--btn-tertiary-text); border-color: var(--btn-secondary-border);
+}
+.btn--tertiary:hover { background: var(--btn-tertiary-bg-hover); }
+.btn--danger { background: var(--btn-danger-bg); color: #fff; }
+.btn--danger:hover { background: var(--btn-danger-bg-hover); }
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: var(--bg-disabled); color: var(--text-disabled); border-color: var(--border-subtle); cursor: not-allowed;
+}
+.btn--loading::before {
+  content: ""; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* INPUT */
+.field { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 240px; }
+.field label { font: var(--t-label-sm); color: var(--text-secondary); }
+.field input {
+  height: 36px; padding: 0 var(--sp-3);
+  border: 1px solid var(--border-default); border-radius: var(--radius-md);
+  background: var(--bg-surface); color: var(--text-primary);
+  font: var(--t-body-md); transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+.field input::placeholder { color: var(--text-placeholder); }
+.field input:hover { border-color: var(--border-strong); }
+.field input:focus-visible { border-color: var(--border-focus); box-shadow: var(--shadow-focus); outline: 0; }
+.field input:disabled, .field input[disabled] { background: var(--bg-disabled); color: var(--text-disabled); cursor: not-allowed; }
+.field input[readonly] { background: var(--bg-surface-alt); color: var(--text-secondary); }
+.field .helper { font: var(--t-caption); color: var(--text-helper); }
+.field.error input { border-color: var(--border-danger); }
+.field.error .helper { color: var(--status-danger-text); }
+.field.warning input { border-color: var(--amber-300); }
+.field.warning .helper { color: var(--status-warning-text); }
+.field.success input { border-color: var(--status-success-text); }
+.field.success .helper { color: var(--status-success-text); }
+
+/* CHIP */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 24px; padding: 0 10px;
+  border-radius: var(--radius-pill); font: var(--t-label-sm);
+}
+.chip.sm { height: 20px; padding: 0 8px; font-size: 11px; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .9; }
+.chip.no-dot::before { display: none; }
+.chip.brand { background: var(--status-brand-bg);  color: var(--status-brand-text); }
+.chip.success { background: var(--status-success-bg); color: var(--status-success-text); }
+.chip.warning { background: var(--status-warning-bg); color: var(--status-warning-text); }
+.chip.danger { background: var(--status-danger-bg);  color: var(--status-danger-text); }
+.chip.info { background: var(--status-info-bg);    color: var(--status-info-text); }
+.chip.neutral { background: var(--status-neutral-bg); color: var(--status-neutral-text); }
+.chip.accent { background: var(--bg-accent-subtle); color: var(--text-accent); }
+
+/* CARD */
+.card {
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg); padding: var(--sp-5);
+  box-shadow: var(--shadow-sm);
+}
+.card.compact { padding: var(--sp-3); }
+.card.comfortable { padding: var(--sp-6); }
+.card .title { font: var(--t-h4); margin: 0 0 4px 0; }
+.card .body { font: var(--t-body-md); color: var(--text-secondary); margin: 0; }
+
+/* NUDGE */
+.nudge {
+  display: flex; gap: var(--sp-3);
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg); padding: var(--sp-4);
+  box-shadow: var(--shadow-sm); position: relative;
+  border-inline-start: 3px solid var(--bg-brand);
+}
+.nudge.bug { border-inline-start-color: var(--amber-300); }
+.nudge.success { border-inline-start-color: var(--status-success-text); }
+.nudge.info { border-inline-start-color: var(--status-info-text); }
+.nudge .body { flex: 1; }
+.nudge .title { font: var(--t-label-md); margin: 0 0 4px 0; }
+.nudge .sub { font: var(--t-body-sm); color: var(--text-secondary); margin: 0 0 var(--sp-3) 0; }
+.nudge .cta { margin-top: var(--sp-2); }
+
+/* TOAST */
+.toast {
+  display: inline-flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md); min-width: 320px; max-width: 480px;
+  border: 1px solid;
+}
+.toast.success { background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-text); }
+.toast.info    { background: var(--status-info-bg);    color: var(--status-info-text);    border-color: var(--status-info-text); }
+.toast.warning { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-text); }
+.toast.danger  { background: var(--status-danger-bg);  color: var(--status-danger-text);  border-color: var(--status-danger-text); }
+.toast::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+/* COMPOSER */
+.composer {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill); padding: 6px 6px 6px var(--sp-3);
+  box-shadow: var(--shadow-sm); min-width: 360px; max-width: 560px;
+}
+.composer input {
+  flex: 1; border: 0; outline: 0; background: transparent;
+  font: var(--t-body-md); color: var(--text-primary);
+}
+.composer input::placeholder { color: var(--text-placeholder); }
+.composer .iconbtn {
+  width: 32px; height: 32px; display: grid; place-items: center;
+  background: transparent; border: 0; color: var(--text-secondary); border-radius: 50%; cursor: pointer;
+}
+.composer .send {
+  width: 32px; height: 32px; display: grid; place-items: center;
+  background: var(--aira-grad); color: #fff; border: 0; border-radius: 50%; cursor: pointer;
+}
+
+/* BANNER */
+.banner {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-md);
+  border: 1px solid;
+}
+.banner.danger  { background: var(--status-danger-bg);  color: var(--status-danger-text);  border-color: var(--status-danger-text); }
+.banner.warning { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-text); }
+.banner.info    { background: var(--status-info-bg);    color: var(--status-info-text);    border-color: var(--status-info-text); }
+.banner::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.banner .msg { flex: 1; }
+.banner .act { font: var(--t-label-sm); color: currentColor; cursor: pointer; background: none; border: 0; }
+
+/* EMPTY STATE */
+.empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: var(--sp-10) var(--sp-6); border-radius: var(--radius-lg);
+  background: var(--bg-sunken); gap: var(--sp-3);
+}
+.empty .icon { width: 48px; height: 48px; border-radius: 50%; background: var(--text-tertiary); opacity: .35; }
+.empty .title { font: var(--t-h3); margin: 0; }
+.empty .body { font: var(--t-body-md); color: var(--text-secondary); margin: 0 0 var(--sp-3) 0; max-width: 360px; }
+
+/* SKELETON / SPINNER */
+.skeleton {
+  height: 14px; border-radius: 4px; background: linear-gradient(90deg, var(--bg-sunken), var(--bg-hover), var(--bg-sunken));
+  background-size: 200% 100%; animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer { from { background-position: 0% 0%; } to { background-position: -200% 0%; } }
+.spinner {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid var(--bg-brand); border-right-color: transparent;
+  animation: spin 700ms linear infinite;
+}
+.stream-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--bg-brand-subtle); color: var(--status-brand-text);
+  font: var(--t-label-sm);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   9 · DATA-VIZ SAMPLES (CSS-only)
+   ────────────────────────────────────────────────────────────── */
+.kpi {
+  display: flex; flex-direction: column; gap: 4px; padding: var(--sp-4);
+  border: 1px solid var(--border-default); border-radius: var(--radius-lg);
+  background: var(--bg-surface); min-width: 200px;
+}
+.kpi .lbl { font: var(--t-overline); letter-spacing: .08em; color: var(--text-tertiary); text-transform: uppercase; }
+.kpi .num { font: var(--t-display-md); }
+.kpi .delta { font: var(--t-label-sm); }
+.kpi .delta.pos { color: var(--delta-positive); }
+.kpi .delta.neg { color: var(--delta-negative); }
+
+.hbars {
+  display: grid; grid-template-columns: 100px 1fr 56px; gap: 8px 12px;
+  align-items: center; padding: var(--sp-4);
+  border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--bg-surface);
+}
+.hbars .lbl { font: var(--t-body-sm); color: var(--text-secondary); }
+.hbars .bar { height: 14px; border-radius: 4px; }
+.hbars .val { font: var(--t-label-sm); color: var(--text-tertiary); text-align: end; }
+
+.cohort {
+  display: grid; grid-template-columns: repeat(7, 28px); gap: 4px;
+  padding: var(--sp-4); border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--bg-surface);
+  width: max-content;
+}
+.cohort .cell { width: 28px; height: 28px; border-radius: 4px; }
+
+.heatmap-row {
+  display: grid; grid-template-columns: repeat(12, 18px); gap: 4px;
+  padding: var(--sp-3); border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--bg-surface);
+  width: max-content;
+}
+.heatmap-row .h { width: 18px; height: 18px; border-radius: 3px; }
+
+/* ──────────────────────────────────────────────────────────────
+   10 · i18n LOCALE TILES
+   ────────────────────────────────────────────────────────────── */
+.locale-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.locale-tile {
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  border-radius: var(--radius-md); padding: var(--sp-4);
+}
+.locale-tile .greet { font: var(--t-h3); margin-bottom: var(--sp-2); }
+.locale-tile .meta { font: var(--t-caption); color: var(--text-tertiary); }
+
+.grammar {
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  border-radius: var(--radius-md); padding: var(--sp-5); margin-bottom: var(--sp-3);
+}
+.grammar .gline { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+.grammar .gline:last-child { margin-bottom: 0; }
+.grammar .gtag {
+  font: var(--t-overline); letter-spacing: .08em; color: var(--text-tertiary); text-transform: uppercase;
+  min-width: 56px;
+}
+.grammar .gtext { font: var(--t-body-md); color: var(--text-primary); }
+
+.notice {
+  background: var(--status-info-bg); color: var(--status-info-text);
+  border: 1px solid var(--status-info-text); border-radius: var(--radius-md);
+  padding: var(--sp-3) var(--sp-4); font: var(--t-body-sm); margin-top: var(--sp-3);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   11 · MOBILE FRAME PREVIEW
+   ────────────────────────────────────────────────────────────── */
+.phone {
+  width: 320px; border-radius: 36px; padding: var(--sp-3);
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-md);
+}
+.phone .screen {
+  background: var(--bg-canvas); border-radius: 24px; padding: var(--sp-4);
+  display: flex; flex-direction: column; gap: var(--sp-3); min-height: 480px;
+}
+.app-bar {
+  display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.app-bar .title { font: var(--t-h4); flex: 1; }
+.list-row {
+  display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.list-row .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-brand-subtle); }
+.list-row .stack { flex: 1; }
+.list-row .t1 { font: var(--t-label-md); }
+.list-row .t2 { font: var(--t-caption); color: var(--text-tertiary); }
+.tab-bar {
+  display: flex; padding-top: var(--sp-3); border-top: 1px solid var(--border-subtle);
+  margin-top: auto;
+}
+.tab-bar .tab {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text-tertiary);
+  font: var(--t-label-sm);
+}
+.tab-bar .tab.active { color: var(--text-link); }
+.tab-bar .tab .ic { width: 22px; height: 22px; border-radius: 50%; background: currentColor; opacity: .85; }
+.bottom-sheet {
+  background: var(--bg-surface); border-radius: 24px 24px 0 0;
+  padding: var(--sp-4); box-shadow: var(--shadow-lg);
+}
+.bottom-sheet .handle { width: 36px; height: 4px; background: var(--border-strong); border-radius: 999px; margin: 0 auto var(--sp-3); }
+
+.callout {
+  margin: var(--sp-4) 0; padding: var(--sp-4) var(--sp-5);
+  background: var(--bg-brand-subtle); color: var(--status-brand-text);
+  border: 1px solid var(--border-default); border-radius: var(--radius-md);
+  font: var(--t-body-sm);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   12 · ELEVATION SAMPLES
+   ────────────────────────────────────────────────────────────── */
+.elev-row { display: flex; gap: var(--sp-6); margin-bottom: var(--sp-4); flex-wrap: wrap; }
+.elev-card {
+  width: 140px; height: 100px;
+  background: var(--bg-surface); border-radius: var(--radius-lg);
+  display: grid; place-items: center; font: var(--t-caption); color: var(--text-secondary);
+}
+.elev-xs { box-shadow: var(--shadow-xs); }
+.elev-sm { box-shadow: var(--shadow-sm); }
+.elev-md { box-shadow: var(--shadow-md); }
+.elev-lg { box-shadow: var(--shadow-lg); }
+.elev-focus { box-shadow: var(--shadow-focus); }
+
+.radii-row { display: flex; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-4); }
+.radii-row .r {
+  width: 80px; height: 80px; background: var(--bg-brand); display: grid; place-items: center;
+  color: #fff; font: var(--t-label-sm);
+}
+
+/* Spacing visual */
+.sp-row { display: flex; align-items: center; gap: var(--sp-5); margin-bottom: var(--sp-2); }
+.sp-row .name { width: 100px; font: var(--t-label-md); color: var(--text-primary); }
+.sp-row .bar { height: 20px; background: var(--bg-brand); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <a class="brand" href="#cover"><span class="mark">a</span> aiRA Design System <span class="ver">v1.1 · Phase 1</span></a>
+  <div class="spacer"></div>
+  <div class="controls">
+    <button id="theme-light" class="active" onclick="setTheme('light')">☀ Light</button>
+    <button id="theme-dark" onclick="setTheme('dark')">☾ Dark</button>
+    <button id="dir-ltr" class="active" onclick="setDir('ltr')">LTR</button>
+    <button id="dir-rtl" onclick="setDir('rtl')">RTL</button>
+  </div>
+</nav>
+
+<div class="layout">
+  <aside class="side">
+    <div class="group">
+      <h6>Get started</h6>
+      <a href="#cover">Overview</a>
+      <a href="#install">Install</a>
+      <a href="#changelog">Changelog</a>
+    </div>
+    <div class="group">
+      <h6>Foundations</h6>
+      <a href="#color">Color</a>
+      <a href="#type">Typography</a>
+      <a href="#spacing">Spacing &amp; layout</a>
+      <a href="#radius-elev">Radius &amp; elevation</a>
+      <a href="#motion">Motion</a>
+      <a href="#data-viz">Data viz</a>
+    </div>
+    <div class="group">
+      <h6>Internationalization</h6>
+      <a href="#i18n">Direction &amp; scripts</a>
+      <a href="#bidi">Bidi &amp; numbers</a>
+    </div>
+    <div class="group">
+      <h6>Voice &amp; tone</h6>
+      <a href="#voice">Voice rules</a>
+      <a href="#refusal">Refusal grammar</a>
+    </div>
+    <div class="group">
+      <h6>Components</h6>
+      <a href="#button">Button</a>
+      <a href="#input">Input</a>
+      <a href="#chip">Chip</a>
+      <a href="#card">Card</a>
+      <a href="#nudge">Nudge card</a>
+      <a href="#toast">Toast</a>
+      <a href="#composer">Composer</a>
+      <a href="#banner">Inline banner</a>
+    </div>
+    <div class="group">
+      <h6>Patterns</h6>
+      <a href="#empty">Empty states</a>
+      <a href="#loading">Loading &amp; streaming</a>
+      <a href="#errors">Error handling</a>
+    </div>
+    <div class="group">
+      <h6>Mobile</h6>
+      <a href="#mobile">Mobile preview</a>
+    </div>
+    <div class="group">
+      <h6>Quality</h6>
+      <a href="#a11y">Accessibility</a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+  <section class="section" id="cover">
+    <h1>aiRA Design System</h1>
+    <p class="lede">Accessibility-first, WCAG AA+, light + dark parity, built on Roboto with a 4px base grid. Two-tier semantic token architecture. Mirror Figma library: <a href="https://www.figma.com/design/7s75YQAisVnaeLUzERIDdA" target="_blank" rel="noopener">aiRA Design System v1.1</a>.</p>
+    <p>This file is fully self-contained. Save it locally and it will render anywhere — no external CSS, no external fonts (Roboto falls back to system sans), no build step. Toggle Light/Dark and LTR/RTL via the top bar.</p>
+  </section>
+
+  <!-- ─────────────────────────── COLOR ─────────────────────────── -->
+  <section class="section" id="color">
+    <h1>Color</h1>
+    <p class="lede">Primitive ramps for raw values, semantic tokens for product code. Every "ink" hits 4.5:1 on white; every "surface" stays under 1.2:1 contrast on white. Light + Dark parity.</p>
+
+    <h2>Primitive palette</h2>
+    <h3>Slate · neutral, calm, future-proof</h3>
+    <div class="ramp">
+      <div class="chip" style="background:#FBFCFD;color:#111"><span class="name">slate-25</span><span class="hex">#FBFCFD</span></div>
+      <div class="chip" style="background:#F6F8FA;color:#111"><span class="name">slate-50</span><span class="hex">#F6F8FA</span></div>
+      <div class="chip" style="background:#EEF1F4;color:#111"><span class="name">slate-100</span><span class="hex">#EEF1F4</span></div>
+      <div class="chip" style="background:#E2E6EB;color:#111"><span class="name">slate-200</span><span class="hex">#E2E6EB</span></div>
+      <div class="chip" style="background:#C9D0D9;color:#111"><span class="name">slate-300</span><span class="hex">#C9D0D9</span></div>
+      <div class="chip" style="background:#9AA4B2;color:#fff"><span class="name">slate-400</span><span class="hex">#9AA4B2</span></div>
+      <div class="chip" style="background:#6B7785;color:#fff"><span class="name">slate-500</span><span class="hex">#6B7785</span></div>
+      <div class="chip" style="background:#4D5867;color:#fff"><span class="name">slate-600</span><span class="hex">#4D5867</span></div>
+      <div class="chip" style="background:#364152;color:#fff"><span class="name">slate-700</span><span class="hex">#364152</span></div>
+      <div class="chip" style="background:#1F2937;color:#fff"><span class="name">slate-800</span><span class="hex">#1F2937</span></div>
+      <div class="chip" style="background:#111827;color:#fff"><span class="name">slate-900</span><span class="hex">#111827</span></div>
+      <div class="chip" style="background:#0A0F1A;color:#fff"><span class="name">slate-950</span><span class="hex">#0A0F1A</span></div>
+    </div>
+
+    <h3>Indigo · primary brand &amp; action (Indigo 600 is the canonical primary fill)</h3>
+    <div class="ramp">
+      <div class="chip" style="background:#EEF0FF;color:#111"><span class="name">indigo-50</span><span class="hex">#EEF0FF</span></div>
+      <div class="chip" style="background:#DDE0FF;color:#111"><span class="name">indigo-100</span><span class="hex">#DDE0FF</span></div>
+      <div class="chip" style="background:#BAC1FF;color:#111"><span class="name">indigo-200</span><span class="hex">#BAC1FF</span></div>
+      <div class="chip" style="background:#8E97FF;color:#fff"><span class="name">indigo-300</span><span class="hex">#8E97FF</span></div>
+      <div class="chip" style="background:#6268FF;color:#fff"><span class="name">indigo-400 ★</span><span class="hex">#6268FF</span></div>
+      <div class="chip" style="background:#4A50EF;color:#fff"><span class="name">indigo-500</span><span class="hex">#4A50EF</span></div>
+      <div class="chip" style="background:#3438C9;color:#fff"><span class="name">indigo-600 ★</span><span class="hex">#3438C9</span></div>
+      <div class="chip" style="background:#252AA0;color:#fff"><span class="name">indigo-700</span><span class="hex">#252AA0</span></div>
+      <div class="chip" style="background:#1B2078;color:#fff"><span class="name">indigo-800</span><span class="hex">#1B2078</span></div>
+      <div class="chip" style="background:#121757;color:#fff"><span class="name">indigo-900</span><span class="hex">#121757</span></div>
+    </div>
+
+    <h3>Violet · accent only (decorative, gradient kin)</h3>
+    <div class="ramp">
+      <div class="chip" style="background:#F4EEFF;color:#111"><span class="name">violet-50</span><span class="hex">#F4EEFF</span></div>
+      <div class="chip" style="background:#E6DAFF;color:#111"><span class="name">violet-100</span><span class="hex">#E6DAFF</span></div>
+      <div class="chip" style="background:#CDB5FF;color:#111"><span class="name">violet-200</span><span class="hex">#CDB5FF</span></div>
+      <div class="chip" style="background:#B08CFF;color:#fff"><span class="name">violet-300</span><span class="hex">#B08CFF</span></div>
+      <div class="chip" style="background:#8E61F2;color:#fff"><span class="name">violet-400</span><span class="hex">#8E61F2</span></div>
+      <div class="chip" style="background:#6E40D9;color:#fff"><span class="name">violet-500</span><span class="hex">#6E40D9</span></div>
+      <div class="chip" style="background:#5A2FB8;color:#fff"><span class="name">violet-600</span><span class="hex">#5A2FB8</span></div>
+      <div class="chip" style="background:#46248F;color:#fff"><span class="name">violet-700</span><span class="hex">#46248F</span></div>
+    </div>
+
+    <h3>Sky · gradient end-stop &amp; cool blue</h3>
+    <div class="ramp">
+      <div class="chip" style="background:#E6F1FF;color:#111"><span class="name">sky-50</span><span class="hex">#E6F1FF</span></div>
+      <div class="chip" style="background:#C7E1FF;color:#111"><span class="name">sky-100</span><span class="hex">#C7E1FF</span></div>
+      <div class="chip" style="background:#8EC1FF;color:#111"><span class="name">sky-200</span><span class="hex">#8EC1FF</span></div>
+      <div class="chip" style="background:#5EA8FF;color:#fff"><span class="name">sky-300</span><span class="hex">#5EA8FF</span></div>
+      <div class="chip" style="background:#3BA7FF;color:#fff"><span class="name">sky-400 ★</span><span class="hex">#3BA7FF</span></div>
+      <div class="chip" style="background:#1564CC;color:#fff"><span class="name">sky-500</span><span class="hex">#1564CC</span></div>
+      <div class="chip" style="background:#114DA0;color:#fff"><span class="name">sky-600</span><span class="hex">#114DA0</span></div>
+      <div class="chip" style="background:#0D3C7E;color:#fff"><span class="name">sky-700</span><span class="hex">#0D3C7E</span></div>
+    </div>
+
+    <h3>Green · success</h3>
+    <div class="ramp">
+      <div class="chip" style="background:#E7F6EC;color:#111"><span class="name">green-50</span><span class="hex">#E7F6EC</span></div>
+      <div class="chip" style="background:#C6EAD2;color:#111"><span class="name">green-100</span><span class="hex">#C6EAD2</span></div>
+      <div class="chip" style="background:#8FD7A6;color:#111"><span class="name">green-200</span><span class="hex">#8FD7A6</span></div>
+      <div class="chip" style="background:#4FBE76;color:#fff"><span class="name">green-300</span><span class="hex">#4FBE76</span></div>
+      <div class="chip" style="background:#2A9D55;color:#fff"><span class="name">green-400</span><span class="hex">#2A9D55</span></div>
+      <div class="chip" style="background:#1F7A42;color:#fff"><span class="name">green-500</span><span class="hex">#1F7A42</span></div>
+      <div class="chip" style="background:#185C32;color:#fff"><span class="name">green-600</span><span class="hex">#185C32</span></div>
+    </div>
+
+    <h3>Amber · warning</h3>
+    <div class="ramp">
+      <div class="chip" style="background:#FFF6E0;color:#111"><span class="name">amber-50</span><span class="hex">#FFF6E0</span></div>
+      <div class="chip" style="background:#FFE5A8;color:#111"><span class="name">amber-100</span><span class="hex">#FFE5A8</span></div>
+      <div class="chip" style="background:#FFCB60;color:#111"><span class="name">amber-200</span><span class="hex">#FFCB60</span></div>
+      <div class="chip" style="background:#E89B1A;color:#111"><span class="name">amber-300</span><span class="hex">#E89B1A</span></div>
+      <div class="chip" style="background:#B97300;color:#fff"><span class="name">amber-400</span><span class="hex">#B97300</span></div>
+      <div class="chip" style="background:#8A5500;color:#fff"><span class="name">amber-500</span><span class="hex">#8A5500</span></div>
+    </div>
+
+    <h3>Red · danger</h3>
+    <div class="ramp">
+      <div class="chip" style="background:#FFECEC;color:#111"><span class="name">red-50</span><span class="hex">#FFECEC</span></div>
+      <div class="chip" style="background:#FFCFCF;color:#111"><span class="name">red-100</span><span class="hex">#FFCFCF</span></div>
+      <div class="chip" style="background:#FF9C9C;color:#111"><span class="name">red-200</span><span class="hex">#FF9C9C</span></div>
+      <div class="chip" style="background:#F55959;color:#fff"><span class="name">red-300</span><span class="hex">#F55959</span></div>
+      <div class="chip" style="background:#D92D2D;color:#fff"><span class="name">red-400</span><span class="hex">#D92D2D</span></div>
+      <div class="chip" style="background:#B11E1E;color:#fff"><span class="name">red-500</span><span class="hex">#B11E1E</span></div>
+    </div>
+
+    <h2>Brand gradients</h2>
+    <div class="grad-strip" style="background: linear-gradient(90deg, #6268FF, #3BA7FF);"></div>
+    <p><code>--aira-grad</code> · indigo-400 → sky-400. The marquee gradient — sparkle, send button, brand surfaces.</p>
+    <div class="grad-strip" style="background: linear-gradient(90deg, #8E97FF, #5EA8FF);"></div>
+    <p><code>--grad-l1</code> · indigo-300 → sky-300. Elevated states, hero panels.</p>
+    <div class="grad-strip" style="background: linear-gradient(90deg, #DDE0FF, #C7E1FF);"></div>
+    <p><code>--grad-light</code> · indigo-100 → sky-100. Subtle background tints.</p>
+
+    <h2>Semantic chips (theme-aware)</h2>
+    <div class="swatch-grid">
+      <div class="sw" style="background: var(--bg-surface); color: var(--text-primary);"><span class="name">bg/surface</span><span class="meta">cards, panels</span></div>
+      <div class="sw" style="background: var(--bg-canvas); color: var(--text-primary);"><span class="name">bg/canvas</span><span class="meta">page background</span></div>
+      <div class="sw" style="background: var(--bg-sunken); color: var(--text-primary);"><span class="name">bg/sunken</span><span class="meta">inset, well</span></div>
+      <div class="sw" style="background: var(--bg-brand); color: var(--text-on-brand);"><span class="name">bg/brand</span><span class="meta">primary action</span></div>
+      <div class="sw" style="background: var(--bg-brand-subtle); color: var(--status-brand-text);"><span class="name">bg/brand-subtle</span><span class="meta">brand surface</span></div>
+      <div class="sw" style="background: var(--bg-accent); color: #fff;"><span class="name">bg/accent</span><span class="meta">decorative</span></div>
+      <div class="sw" style="background: var(--status-success-bg); color: var(--status-success-text);"><span class="name">status/success</span><span class="meta">paired bg + text</span></div>
+      <div class="sw" style="background: var(--status-warning-bg); color: var(--status-warning-text);"><span class="name">status/warning</span><span class="meta">paired bg + text</span></div>
+      <div class="sw" style="background: var(--status-danger-bg); color: var(--status-danger-text);"><span class="name">status/danger</span><span class="meta">paired bg + text</span></div>
+      <div class="sw" style="background: var(--status-info-bg); color: var(--status-info-text);"><span class="name">status/info</span><span class="meta">paired bg + text</span></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── TYPE ─────────────────────────── -->
+  <section class="section" id="type">
+    <h1>Typography</h1>
+    <p class="lede">Roboto, single ramp, two weights — Regular (400) for body, Medium (500) for headings/labels/overline. Sizes locked to a sensible scale.</p>
+
+    <div class="panel">
+      <div style="font: var(--t-display-lg); letter-spacing: -.02em;">Display Lg · 40 / 48</div>
+      <div style="font: var(--t-display-md); letter-spacing: -.015em; margin-top: var(--sp-3);">Display Md · 32 / 40</div>
+      <div style="font: var(--t-h1); letter-spacing: -.01em; margin-top: var(--sp-3);">H1 · 28 / 36</div>
+      <div style="font: var(--t-h2); margin-top: var(--sp-3);">H2 · 22 / 30</div>
+      <div style="font: var(--t-h3); margin-top: var(--sp-3);">H3 · 18 / 26</div>
+      <div style="font: var(--t-h4); margin-top: var(--sp-3);">H4 · 16 / 24</div>
+      <div style="font: var(--t-body-lg); margin-top: var(--sp-3);">Body Lg — aiRA helps you ship faster.</div>
+      <div style="font: var(--t-body-md); margin-top: var(--sp-2);">Body Md — drag a CSV here, or type to start a new audience.</div>
+      <div style="font: var(--t-body-sm); margin-top: var(--sp-2);">Body Sm — helper text supports the field with context.</div>
+      <div style="font: var(--t-label-lg); margin-top: var(--sp-3);">Label Lg · 15 / 22</div>
+      <div style="font: var(--t-label-md); margin-top: var(--sp-2);">Label Md · 14 / 20</div>
+      <div style="font: var(--t-label-sm); margin-top: var(--sp-2);">Label Sm · 12 / 16</div>
+      <div style="font: var(--t-caption); color: var(--text-tertiary); margin-top: var(--sp-3);">Caption · Last updated 5 min ago</div>
+      <div style="font: var(--t-overline); letter-spacing: .08em; color: var(--text-tertiary); margin-top: var(--sp-2);">OVERLINE · WEEKLY ACTIVE</div>
+      <div style="font: var(--t-code); margin-top: var(--sp-3);">Code · loyalty_id: required</div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── SPACING ─────────────────────────── -->
+  <section class="section" id="spacing">
+    <h1>Spacing &amp; layout</h1>
+    <p class="lede">4px base, restricted scale. Use only these values — no 10, 13, 22.</p>
+    <div class="panel">
+      <div class="sp-row"><span class="name">sp-0 · 0</span></div>
+      <div class="sp-row"><span class="name">sp-1 · 4</span><span class="bar" style="width: 4px;"></span></div>
+      <div class="sp-row"><span class="name">sp-2 · 8</span><span class="bar" style="width: 8px;"></span></div>
+      <div class="sp-row"><span class="name">sp-3 · 12</span><span class="bar" style="width: 12px;"></span></div>
+      <div class="sp-row"><span class="name">sp-4 · 16</span><span class="bar" style="width: 16px;"></span></div>
+      <div class="sp-row"><span class="name">sp-5 · 20</span><span class="bar" style="width: 20px;"></span></div>
+      <div class="sp-row"><span class="name">sp-6 · 24</span><span class="bar" style="width: 24px;"></span></div>
+      <div class="sp-row"><span class="name">sp-8 · 32</span><span class="bar" style="width: 32px;"></span></div>
+      <div class="sp-row"><span class="name">sp-10 · 40</span><span class="bar" style="width: 40px;"></span></div>
+      <div class="sp-row"><span class="name">sp-12 · 48</span><span class="bar" style="width: 48px;"></span></div>
+      <div class="sp-row"><span class="name">sp-16 · 64</span><span class="bar" style="width: 64px;"></span></div>
+      <div class="sp-row"><span class="name">sp-20 · 80</span><span class="bar" style="width: 80px;"></span></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── RADIUS & ELEVATION ─────────────────────────── -->
+  <section class="section" id="radius-elev">
+    <h1>Radius &amp; elevation</h1>
+    <p class="lede">Eight radii, five elevation levels (light + dark variants). Focus halo is its own effect.</p>
+
+    <h2>Radii</h2>
+    <div class="radii-row">
+      <div class="r" style="border-radius: 4px;">xs · 4</div>
+      <div class="r" style="border-radius: 6px;">sm · 6</div>
+      <div class="r" style="border-radius: 8px;">md · 8</div>
+      <div class="r" style="border-radius: 12px;">lg · 12</div>
+      <div class="r" style="border-radius: 16px;">xl · 16</div>
+      <div class="r" style="border-radius: 20px;">2xl · 20</div>
+      <div class="r" style="border-radius: 999px;">pill</div>
+      <div class="r" style="border-radius: 50%;">circle</div>
+    </div>
+
+    <h2>Elevation</h2>
+    <div class="elev-row">
+      <div class="elev-card elev-xs">shadow-xs</div>
+      <div class="elev-card elev-sm">shadow-sm</div>
+      <div class="elev-card elev-md">shadow-md</div>
+      <div class="elev-card elev-lg">shadow-lg</div>
+      <div class="elev-card elev-focus">focus halo</div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── MOTION ─────────────────────────── -->
+  <section class="section" id="motion">
+    <h1>Motion</h1>
+    <p class="lede">Three duration tokens. Reduced motion is a hard rule — this page already honours <code>prefers-reduced-motion: reduce</code>.</p>
+    <table class="props">
+      <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>motion-fast</code></td><td>120ms · cubic-bezier(.4,0,.2,1)</td><td>Hover, focus, micro-feedback</td></tr>
+        <tr><td><code>motion-base</code></td><td>200ms · cubic-bezier(.4,0,.2,1)</td><td>Default — page transitions, modal open</td></tr>
+        <tr><td><code>motion-slow</code></td><td>320ms · cubic-bezier(.4,0,.2,1)</td><td>Larger surfaces — sheets, drawers</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ─────────────────────────── DATA VIZ ─────────────────────────── -->
+  <section class="section" id="data-viz">
+    <h1>Data viz</h1>
+    <p class="lede">Four palettes — categorical, sequential, diverging, channel — plus delta semantics and grid tokens.</p>
+
+    <h2>Categorical · 6 series</h2>
+    <div class="ramp">
+      <div class="chip" style="background:var(--viz-1);color:#fff"><span class="name">viz-1</span></div>
+      <div class="chip" style="background:var(--viz-2);color:#fff"><span class="name">viz-2</span></div>
+      <div class="chip" style="background:var(--viz-3);color:#fff"><span class="name">viz-3</span></div>
+      <div class="chip" style="background:var(--viz-4);color:#111"><span class="name">viz-4</span></div>
+      <div class="chip" style="background:var(--viz-5);color:#fff"><span class="name">viz-5</span></div>
+      <div class="chip" style="background:var(--viz-6);color:#fff"><span class="name">viz-6</span></div>
+    </div>
+
+    <h2>Sequential · single-hue ramp</h2>
+    <div class="ramp">
+      <div class="chip" style="background:var(--seq-1);color:#111"><span class="name">seq-1</span></div>
+      <div class="chip" style="background:var(--seq-2);color:#111"><span class="name">seq-2</span></div>
+      <div class="chip" style="background:var(--seq-3);color:#111"><span class="name">seq-3</span></div>
+      <div class="chip" style="background:var(--seq-4);color:#fff"><span class="name">seq-4</span></div>
+      <div class="chip" style="background:var(--seq-5);color:#fff"><span class="name">seq-5</span></div>
+      <div class="chip" style="background:var(--seq-6);color:#fff"><span class="name">seq-6</span></div>
+    </div>
+
+    <h2>Diverging · red → neutral → green</h2>
+    <div class="ramp">
+      <div class="chip" style="background:var(--div-neg-3);color:#fff"><span class="name">neg-3</span></div>
+      <div class="chip" style="background:var(--div-neg-2);color:#fff"><span class="name">neg-2</span></div>
+      <div class="chip" style="background:var(--div-neg-1);color:#111"><span class="name">neg-1</span></div>
+      <div class="chip" style="background:var(--div-zero);color:#111"><span class="name">zero</span></div>
+      <div class="chip" style="background:var(--div-pos-1);color:#111"><span class="name">pos-1</span></div>
+      <div class="chip" style="background:var(--div-pos-2);color:#fff"><span class="name">pos-2</span></div>
+      <div class="chip" style="background:var(--div-pos-3);color:#fff"><span class="name">pos-3</span></div>
+    </div>
+
+    <h2>Channel · locked taxonomy</h2>
+    <div class="ramp">
+      <div class="chip" style="background:var(--cat-whatsapp);color:#fff"><span class="name">WhatsApp</span></div>
+      <div class="chip" style="background:var(--cat-push);color:#fff"><span class="name">Push</span></div>
+      <div class="chip" style="background:var(--cat-email);color:#fff"><span class="name">Email</span></div>
+      <div class="chip" style="background:var(--cat-inapp);color:#fff"><span class="name">In-app</span></div>
+      <div class="chip" style="background:var(--cat-sms);color:#fff"><span class="name">SMS</span></div>
+      <div class="chip" style="background:var(--cat-web);color:#fff"><span class="name">Web</span></div>
+    </div>
+
+    <h2>Headline numbers</h2>
+    <div class="panel-row">
+      <div class="kpi"><span class="lbl">Weekly active</span><span class="num">12,408</span><span class="delta pos">↑ +12.4% vs last week</span></div>
+      <div class="kpi"><span class="lbl">Revenue</span><span class="num">₹84.2K</span><span class="delta neg">↓ -3.1% vs last week</span></div>
+      <div class="kpi"><span class="lbl">Conversion</span><span class="num">3.4%</span><span class="delta pos">↑ +0.6 pts</span></div>
+    </div>
+
+    <h2>Horizontal bars · channel palette</h2>
+    <div class="hbars">
+      <div class="lbl">WhatsApp</div><div class="bar" style="width: 86%; background: var(--cat-whatsapp);"></div><div class="val">8,612</div>
+      <div class="lbl">Push</div><div class="bar" style="width: 72%; background: var(--cat-push);"></div><div class="val">7,204</div>
+      <div class="lbl">Email</div><div class="bar" style="width: 54%; background: var(--cat-email);"></div><div class="val">5,388</div>
+      <div class="lbl">In-app</div><div class="bar" style="width: 38%; background: var(--cat-inapp);"></div><div class="val">3,820</div>
+      <div class="lbl">SMS</div><div class="bar" style="width: 22%; background: var(--cat-sms);"></div><div class="val">2,180</div>
+    </div>
+
+    <h2 style="margin-top: var(--sp-6);">Cohort table · sequential intensity</h2>
+    <div class="cohort" id="cohort"></div>
+    <script>
+      (function() {
+        var c = document.getElementById('cohort');
+        if (!c) return;
+        for (var i = 0; i < 35; i++) {
+          var d = document.createElement('div'); d.className = 'cell';
+          var k = Math.min(6, Math.max(1, 6 - Math.floor((i % 7) * 0.9)));
+          d.style.background = 'var(--seq-' + k + ')';
+          c.appendChild(d);
+        }
+      })();
+    </script>
+
+    <h2 style="margin-top: var(--sp-6);">Activity density · sequential heatmap</h2>
+    <div class="heatmap-row" id="heatmap"></div>
+    <script>
+      (function() {
+        var h = document.getElementById('heatmap');
+        if (!h) return;
+        for (var i = 0; i < 48; i++) {
+          var d = document.createElement('div'); d.className = 'h';
+          var k = Math.max(1, Math.min(6, Math.floor(Math.random() * 6) + 1));
+          d.style.background = 'var(--seq-' + k + ')';
+          h.appendChild(d);
+        }
+      })();
+    </script>
+  </section>
+
+  <!-- ─────────────────────────── i18n ─────────────────────────── -->
+  <section class="section" id="i18n">
+    <h1>Direction &amp; scripts</h1>
+    <p class="lede">Six locale exemplars exercise every script + direction combo. Components consume direction via <code>[dir="rtl"]</code> and CSS logical properties.</p>
+
+    <h2>Locale exemplars</h2>
+    <div class="locale-tiles">
+      <div class="locale-tile" lang="en"><div class="greet">Welcome back, Sara.</div><div class="meta">en-US · LTR · latin</div></div>
+      <div class="locale-tile" lang="ar" dir="rtl"><div class="greet">مرحبًا بعودتك، سارة.</div><div class="meta">ar-EG · RTL · arabic</div></div>
+      <div class="locale-tile" lang="he" dir="rtl"><div class="greet">ברוכה השבה, שרה.</div><div class="meta">he-IL · RTL · hebrew</div></div>
+      <div class="locale-tile" lang="hi"><div class="greet">वापसी पर स्वागत है।</div><div class="meta">hi-IN · LTR · devanagari</div></div>
+      <div class="locale-tile" lang="ja"><div class="greet">サラさん、おかえりなさい。</div><div class="meta">ja-JP · LTR · cjk-jp</div></div>
+      <div class="locale-tile" lang="zh-Hans"><div class="greet">欢迎回来,Sara。</div><div class="meta">zh-Hans · LTR · cjk-sc</div></div>
+    </div>
+
+    <h2>Logical CSS — required vocabulary</h2>
+    <table class="props">
+      <thead><tr><th>Forbidden in new code</th><th>Required</th></tr></thead>
+      <tbody>
+        <tr><td><code>padding-left</code></td><td><code>padding-inline-start</code></td></tr>
+        <tr><td><code>margin-right</code></td><td><code>margin-inline-end</code></td></tr>
+        <tr><td><code>left</code> / <code>right</code></td><td><code>inset-inline-start</code> / <code>-end</code></td></tr>
+        <tr><td><code>border-top-left-radius</code></td><td><code>border-start-start-radius</code></td></tr>
+        <tr><td><code>text-align: left</code></td><td><code>text-align: start</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" id="bidi">
+    <h1>Bidi &amp; numbers</h1>
+    <p class="lede">Mixed-script content (an Arabic message that names <code>Bukl</code> or <code>$12,408</code>) is wrapped in Unicode bidi isolates via the <code>&lt;Bdi&gt;</code> component. Numerals, dates, currency all flow through <code>Intl</code> — never hand-rolled.</p>
+
+    <h2>Mixed content in RTL</h2>
+    <div class="panel">
+      <div lang="ar" dir="rtl" style="font: var(--t-body-lg); color: var(--text-primary); margin-bottom: var(--sp-3);">
+        تم حفظ الجمهور <bdi>'Diwali repeat buyers · 12,408'</bdi> بنجاح.
+      </div>
+      <div lang="ar" dir="rtl" style="font: var(--t-body-md); color: var(--text-secondary); margin-bottom: var(--sp-3);">
+        الإيرادات: <bdi>$12,408.50</bdi> · النطاق: <bdi>2026-03-12</bdi>
+      </div>
+      <div style="font: var(--t-caption); color: var(--text-tertiary);">Brand names, currency, and dates wrap in <code>&lt;bdi&gt;</code> so the bidi algorithm treats them as opaque LTR runs inside the surrounding RTL flow.</div>
+    </div>
+
+    <h2>Auto-isolation</h2>
+    <table class="props">
+      <thead><tr><th>Type</th><th>Renders as</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Brand</td><td><code>&lt;Bdi&gt;</code></td><td><bdi>Bukl</bdi> · <bdi>aiRA</bdi></td></tr>
+        <tr><td>Currency</td><td><code>&lt;Bdi numeric&gt;</code></td><td><bdi>₹2,55,00,000</bdi> · <bdi>$12,408.50</bdi></td></tr>
+        <tr><td>Date</td><td><code>Intl.DateTimeFormat</code></td><td>12 Mar 2026 · 2026年3月12日</td></tr>
+        <tr><td>Relative time</td><td><code>Intl.RelativeTimeFormat</code></td><td>yesterday · أمس · 昨日</td></tr>
+      </tbody>
+    </table>
+    <div class="notice"><b>Rule:</b> Eastern Arabic digits (<code>٠١٢٣</code>) are <em>not</em> used in any aiRA surface. Numerals force Western (<code>0123</code>) via the <code>-u-nu-latn</code> Unicode extension on <code>Intl.NumberFormat</code>. B2B clarity &gt; tradition.</div>
+  </section>
+
+  <!-- ─────────────────────────── VOICE ─────────────────────────── -->
+  <section class="section" id="voice">
+    <h1>Voice rules</h1>
+    <p class="lede">aiRA is a warm, neutral, precise, polite corporate colleague. Lead with the answer. Confirm completion. Refuse without apology.</p>
+
+    <h2>10 hard rules</h2>
+    <ol style="margin: 0 0 var(--sp-4) 0; padding-inline-start: var(--sp-5); font: var(--t-body-md); color: var(--text-secondary); line-height: 1.8;">
+      <li>Lead with the answer or the action. Confirm completion before elaborating.</li>
+      <li>No exclamation marks except for confirmation: <b>"Done."</b></li>
+      <li>No emojis by default.</li>
+      <li>No apologetic openers — never "Sorry, but…".</li>
+      <li>Refusals follow the <code>can't / can / next</code> grammar.</li>
+      <li>Hedge with evidence, not ego.</li>
+      <li>Errors own the issue. Never blame the user.</li>
+      <li>Greetings stay short. No mascot energy.</li>
+      <li>aiRA never signs off.</li>
+      <li>Sentence case for UI strings.</li>
+    </ol>
+
+    <h2>Do / don't</h2>
+    <div class="do-dont">
+      <div class="card-vd dont"><div class="lab">Don't</div><p>"Sorry, I'm not able to do that."</p></div>
+      <div class="card-vd do"><div class="lab">Do</div><p>"I can't run live exports without an approver. I can stage one. Would you like me to?"</p></div>
+      <div class="card-vd dont"><div class="lab">Don't</div><p>"Oops! Something went wrong."</p></div>
+      <div class="card-vd do"><div class="lab">Do</div><p>"The export didn't finish. Snowflake dropped after 4 min. Retrying once."</p></div>
+      <div class="card-vd dont"><div class="lab">Don't</div><p>"Hey there! 👋 Welcome to aiRA!"</p></div>
+      <div class="card-vd do"><div class="lab">Do</div><p>"Pick a campaign to start, or share what you'd like to build."</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="refusal">
+    <h1>Refusal grammar — <code>can't / can / next</code></h1>
+    <p class="lede">Three short clauses, in order. Every refusal in aiRA's surfaces follows this shape.</p>
+    <div class="grammar">
+      <div class="gline"><span class="gtag">can't</span><span class="gtext">I can't delete production audiences from here.</span></div>
+      <div class="gline"><span class="gtag">can</span><span class="gtext">I can flag the audience for the Ops queue with your reason.</span></div>
+      <div class="gline"><span class="gtag">next</span><span class="gtext">Would you like me to flag it?</span></div>
+    </div>
+    <div class="grammar">
+      <div class="gline"><span class="gtag">can't</span><span class="gtext">I can't run that query on a live segment without approval.</span></div>
+      <div class="gline"><span class="gtag">can</span><span class="gtext">I can run it on the staging replica right now.</span></div>
+      <div class="gline"><span class="gtag">next</span><span class="gtext">Shall I switch over?</span></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── BUTTON ─────────────────────────── -->
+  <section class="section" id="button">
+    <h1>Button</h1>
+    <p class="lede">Four variants — primary, secondary, tertiary, danger — across three sizes (sm 28, md 36, lg 44). Primary uses Indigo 600. Includes default, hover, pressed, focus, disabled, loading states.</p>
+
+    <h2>Variants</h2>
+    <div class="panel panel-row">
+      <button class="btn btn--primary">Primary action</button>
+      <button class="btn btn--secondary">Secondary</button>
+      <button class="btn btn--tertiary">Tertiary</button>
+      <button class="btn btn--danger">Destructive</button>
+      <button class="btn btn--primary" disabled>Disabled</button>
+      <button class="btn btn--primary btn--loading">Loading</button>
+    </div>
+
+    <h2>Sizes</h2>
+    <div class="panel panel-row">
+      <button class="btn btn--primary btn--sm">Small · 28</button>
+      <button class="btn btn--primary">Medium · 36</button>
+      <button class="btn btn--primary btn--lg">Large · 44</button>
+    </div>
+
+    <h2>Properties</h2>
+    <table class="props">
+      <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>variant</code></td><td><code>'primary' | 'secondary' | 'tertiary' | 'danger'</code></td><td>—</td><td>Required.</td></tr>
+        <tr><td><code>size</code></td><td><code>'sm' | 'md' | 'lg'</code></td><td><code>'md'</code></td><td>28 / 36 / 44 visible. Hit area always ≥ 44.</td></tr>
+        <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Uses <code>--bg-disabled</code>.</td></tr>
+        <tr><td><code>loading</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Replaces label with spinner; preserves width.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Do / don't</h2>
+    <div class="do-dont">
+      <div class="card-vd do"><div class="lab">Do</div><p>Use one primary button per row, max. Keep verbs first.</p></div>
+      <div class="card-vd dont"><div class="lab">Don't</div><p>Use Indigo 400 as a button fill — that's the gradient start, not a button colour.</p></div>
+      <div class="card-vd do"><div class="lab">Do</div><p>Use Loading state for async actions ≥ 400ms.</p></div>
+      <div class="card-vd dont"><div class="lab">Don't</div><p>Write "Click here to save" — verbose, not action-first. Use "Save."</p></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── INPUT ─────────────────────────── -->
+  <section class="section" id="input">
+    <h1>Input</h1>
+    <p class="lede">Text input · 36 px standard. Ten states: default, hover, focus, filled, read-only, disabled, error, error-focused, warning, success. Errors name the field, never the user.</p>
+
+    <h2>States</h2>
+    <div class="panel" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5);">
+      <div class="field">
+        <label>Default</label>
+        <input placeholder="Default state">
+        <div class="helper">Helper text supports the field.</div>
+      </div>
+      <div class="field">
+        <label>Filled</label>
+        <input value="Diwali repeat buyers">
+        <div class="helper">Helper text supports the field.</div>
+      </div>
+      <div class="field error">
+        <label>Error</label>
+        <input value="audiences.csv">
+        <div class="helper">That CSV is missing a <code>loyalty_id</code> column. Add it and I can resume.</div>
+      </div>
+      <div class="field warning">
+        <label>Warning</label>
+        <input value="12,408 contacts">
+        <div class="helper">Audience size is below the recommended 25k threshold.</div>
+      </div>
+      <div class="field success">
+        <label>Success</label>
+        <input value="diwali_repeat.csv">
+        <div class="helper">CSV verified — 12,408 rows ready to import.</div>
+      </div>
+      <div class="field">
+        <label>Read-only</label>
+        <input value="audiences.csv" readonly>
+        <div class="helper">Read-only field.</div>
+      </div>
+      <div class="field">
+        <label>Disabled</label>
+        <input placeholder="Disabled" disabled>
+        <div class="helper">Field disabled.</div>
+      </div>
+    </div>
+
+    <h2>Do / don't</h2>
+    <div class="do-dont">
+      <div class="card-vd do"><div class="lab">Do</div><p>Name the field in error messages — "Audience CSV is missing loyalty_id".</p></div>
+      <div class="card-vd dont"><div class="lab">Don't</div><p>Blame the user — "You entered an invalid CSV". Errors name the field, not the user.</p></div>
+      <div class="card-vd do"><div class="lab">Do</div><p>Pair warning with a clear next step.</p></div>
+      <div class="card-vd dont"><div class="lab">Don't</div><p>Show helper text in red when it isn't an error. Red is reserved for danger.</p></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── CHIP ─────────────────────────── -->
+  <section class="section" id="chip">
+    <h1>Chip</h1>
+    <p class="lede">Compact label for status, count, or category. Seven tones × 2 sizes × dot on/off × interaction states.</p>
+    <div class="panel panel-row">
+      <span class="chip brand">Brand</span>
+      <span class="chip success">Success</span>
+      <span class="chip warning">Warning</span>
+      <span class="chip danger">Danger</span>
+      <span class="chip info">Info</span>
+      <span class="chip neutral">Neutral</span>
+      <span class="chip accent">Accent</span>
+    </div>
+    <div class="panel panel-row" style="margin-top: var(--sp-3);">
+      <span class="chip sm brand">Brand</span>
+      <span class="chip sm success">Success</span>
+      <span class="chip sm warning">Warning</span>
+      <span class="chip sm danger">Danger</span>
+      <span class="chip sm info">Info</span>
+      <span class="chip sm neutral">Neutral</span>
+      <span class="chip sm accent">Accent</span>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── CARD ─────────────────────────── -->
+  <section class="section" id="card">
+    <h1>Card</h1>
+    <p class="lede">Surface for grouped content. Three padding densities × interaction states × hug/fill width.</p>
+    <div class="panel-row">
+      <div class="card compact" style="width: 240px;">
+        <p class="title">Compact</p>
+        <p class="body">12,408 contacts · 7-day window.</p>
+      </div>
+      <div class="card" style="width: 260px;">
+        <p class="title">Default</p>
+        <p class="body">12,408 contacts · 7-day window.</p>
+      </div>
+      <div class="card comfortable" style="width: 280px;">
+        <p class="title">Comfortable</p>
+        <p class="body">12,408 contacts · 7-day window.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── NUDGE ─────────────────────────── -->
+  <section class="section" id="nudge">
+    <h1>Nudge card</h1>
+    <p class="lede">Next best step, surfaced at the right moment. Four types — primary, bug-awareness, success, info — each with optional CTA and dismiss. 3px inline-start accent encodes the type.</p>
+    <div class="panel panel-stack" style="max-width: 560px;">
+      <div class="nudge">
+        <div class="body">
+          <p class="title">Try the prompt library</p>
+          <p class="sub">Two-click templates for the campaigns you run most.</p>
+          <button class="btn btn--primary btn--sm">Open library</button>
+        </div>
+      </div>
+      <div class="nudge bug">
+        <div class="body">
+          <p class="title">Heads up · audience export</p>
+          <p class="sub">Snowflake exports over 2 GB are queued. Smaller windows finish faster.</p>
+        </div>
+      </div>
+      <div class="nudge success">
+        <div class="body">
+          <p class="title">Audience saved</p>
+          <p class="sub">Diwali repeat buyers · 12,408 ready to use.</p>
+        </div>
+      </div>
+      <div class="nudge info">
+        <div class="body">
+          <p class="title">What changed in v1.1</p>
+          <p class="sub">New data-viz palette and chart components.</p>
+        </div>
+      </div>
+    </div>
+    <h2>Do / don't</h2>
+    <div class="do-dont">
+      <div class="card-vd do"><div class="lab">Do</div><p>Show one primary nudge at a time.</p></div>
+      <div class="card-vd dont"><div class="lab">Don't</div><p>Pin bug-awareness at the top of the screen — render inline with the workflow step it relates to.</p></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── TOAST ─────────────────────────── -->
+  <section class="section" id="toast">
+    <h1>Toast</h1>
+    <p class="lede">Single sentence. Read, not actioned — toasts have no CTA. Hard cap of 80 characters.</p>
+    <div class="panel panel-stack">
+      <div class="toast success"><span>Done. The audience is saved as 'Diwali repeat buyers · 12,408.'</span></div>
+      <div class="toast info"><span>Heads up — the export is still running.</span></div>
+      <div class="toast warning"><span>That window is large. Smaller windows finish faster.</span></div>
+      <div class="toast danger"><span>That CSV is missing a loyalty_id column.</span></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── COMPOSER ─────────────────────────── -->
+  <section class="section" id="composer">
+    <h1>Composer</h1>
+    <p class="lede">The pill-shaped chat input. Plus on the start edge, mic + send on the end edge. Send button uses the brand gradient.</p>
+    <div class="panel">
+      <form class="composer" onsubmit="event.preventDefault();">
+        <button type="button" class="iconbtn" aria-label="Add">+</button>
+        <input type="text" placeholder="What's our mission today?">
+        <button type="button" class="iconbtn" aria-label="Voice">🎙</button>
+        <button type="submit" class="send" aria-label="Send">↑</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── BANNER ─────────────────────────── -->
+  <section class="section" id="banner">
+    <h1>Inline error banner</h1>
+    <p class="lede">Inline notice for sections. Three tones · dismissible · optional CTA · fluid width.</p>
+    <div class="panel panel-stack">
+      <div class="banner danger"><span class="msg">We couldn't save that. Try again.</span><button class="act">Try again</button></div>
+      <div class="banner warning"><span class="msg">Audience size is below the recommended threshold.</span></div>
+      <div class="banner info"><span class="msg">Snowflake exports over 2 GB are queued.</span></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── EMPTY ─────────────────────────── -->
+  <section class="section" id="empty">
+    <h1>Empty states</h1>
+    <p class="lede">Name what's missing in the title. Body explains the next step in one sentence.</p>
+    <div class="empty">
+      <div class="icon"></div>
+      <p class="title">Nothing here yet</p>
+      <p class="body">Save your first audience to see it appear in this list.</p>
+      <button class="btn btn--primary btn--sm">Get started</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── LOADING ─────────────────────────── -->
+  <section class="section" id="loading">
+    <h1>Loading &amp; streaming</h1>
+    <p class="lede">Streaming pill for aiRA in flight. Skeletons match the eventual layout. Hide skeletons from screen readers.</p>
+    <div class="panel panel-stack">
+      <div class="panel-row"><div class="spinner"></div><span class="stream-pill">Thinking…</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div class="skeleton" style="width: 280px;"></div>
+        <div class="skeleton" style="width: 220px;"></div>
+        <div class="skeleton" style="width: 180px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── ERRORS ─────────────────────────── -->
+  <section class="section" id="errors">
+    <h1>Error handling</h1>
+    <p class="lede">Four levels: inline field error · banner · toast · full page. Errors own the issue, never blame the user.</p>
+    <div class="panel panel-stack">
+      <div class="field error" style="max-width: 360px;">
+        <label>Inline error</label>
+        <input value="audiences.csv">
+        <div class="helper">That CSV is missing a <code>loyalty_id</code> column.</div>
+      </div>
+      <div class="banner danger"><span class="msg">We couldn't save that section. Retry, or skip for now.</span><button class="act">Retry</button></div>
+      <div class="toast danger"><span>That CSV is missing a loyalty_id column.</span></div>
+    </div>
+    <h2>Forbidden openings</h2>
+    <table class="props">
+      <thead><tr><th>Forbidden</th><th>Use instead</th></tr></thead>
+      <tbody>
+        <tr><td>"Sorry, …"</td><td>Name the system / field that failed.</td></tr>
+        <tr><td>"Oops!"</td><td>Plain past tense — "The export didn't finish."</td></tr>
+        <tr><td>"You forgot…"</td><td>"Audience CSV is missing loyalty_id."</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ─────────────────────────── MOBILE ─────────────────────────── -->
+  <section class="section" id="mobile">
+    <h1>Mobile preview</h1>
+    <p class="lede">Mobile components share variables and text styles with web — layout, sizing, and a few mobile-only patterns differ. Min hit area 44×44.</p>
+    <div class="panel" style="display: flex; gap: var(--sp-6); flex-wrap: wrap;">
+      <div class="phone">
+        <div class="screen">
+          <div class="app-bar"><span style="font-size: 18px;">‹</span><span class="title">Audiences</span><span>⋯</span></div>
+          <div class="list-row"><div class="avatar"></div><div class="stack"><div class="t1">Diwali repeat buyers</div><div class="t2">12,408 contacts</div></div><span>›</span></div>
+          <div class="list-row"><div class="avatar"></div><div class="stack"><div class="t1">Loyalty upgraders</div><div class="t2">3,820 contacts</div></div><span>›</span></div>
+          <div class="list-row"><div class="avatar"></div><div class="stack"><div class="t1">High-value lapsed</div><div class="t2">2,180 contacts</div></div><span>›</span></div>
+          <div class="nudge" style="margin-top: var(--sp-2);">
+            <div class="body">
+              <p class="title">Try the prompt library</p>
+              <p class="sub">Two-click templates.</p>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab active"><span class="ic"></span><span>Home</span></div>
+            <div class="tab"><span class="ic"></span><span>Audience</span></div>
+            <div class="tab"><span class="ic"></span><span>Campaigns</span></div>
+            <div class="tab"><span class="ic"></span><span>Profile</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="app-bar"><span class="title">Settings</span></div>
+          <div class="bottom-sheet">
+            <div class="handle"></div>
+            <p class="title" style="font: var(--t-h3); margin: 0 0 var(--sp-3);">Choose audience</p>
+            <div class="list-row"><div class="avatar"></div><div class="stack"><div class="t1">Diwali repeat buyers</div></div></div>
+            <div class="list-row"><div class="avatar"></div><div class="stack"><div class="t1">Loyalty upgraders</div></div></div>
+            <div class="list-row"><div class="avatar"></div><div class="stack"><div class="t1">High-value lapsed</div></div></div>
+            <button class="btn btn--primary btn--lg" style="width: 100%; margin-top: var(--sp-3);">Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top: var(--sp-4);">Full mobile component set in the Figma library: <code>Mobile/Button</code>, <code>Mobile/Input</code>, <code>Mobile/List Row</code>, <code>Mobile/Bottom Sheet</code>, <code>Mobile/Tab Bar</code>, <code>Mobile/App Bar</code>, <code>Mobile/Composer</code>, <code>Mobile/Toast</code>, <code>Mobile/Snackbar</code>, <code>Mobile/Empty State</code>, <code>Mobile/Error Page</code>, <code>Mobile/Inline Error Banner</code>, <code>Mobile/Loading Indicator</code>, <code>Mobile/Nudge Card</code>.</p>
+  </section>
+
+  <!-- ─────────────────────────── A11Y ─────────────────────────── -->
+  <section class="section" id="a11y">
+    <h1>Accessibility</h1>
+    <p class="lede">WCAG 2.2 AA+ as the floor. Color contrast verified token-by-token. Keyboard navigation is a feature, not an afterthought.</p>
+
+    <h2>Verified contrast (light mode)</h2>
+    <table class="props">
+      <thead><tr><th>Pairing</th><th>Ratio</th></tr></thead>
+      <tbody>
+        <tr><td><code>text-primary</code> on <code>bg-surface</code></td><td>15.8 : 1</td></tr>
+        <tr><td><code>text-secondary</code> on <code>bg-surface</code></td><td>9.6 : 1</td></tr>
+        <tr><td><code>text-tertiary</code> on <code>bg-surface</code></td><td>5.0 : 1</td></tr>
+        <tr><td><code>btn-primary-text</code> on <code>btn-primary-bg</code> (Indigo 600)</td><td>8.2 : 1</td></tr>
+        <tr><td><code>btn-danger-text</code> on <code>btn-danger-bg</code> (Red 400)</td><td>5.1 : 1</td></tr>
+        <tr><td><code>text-link</code> on <code>bg-surface</code></td><td>8.2 : 1</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Hard rules</h2>
+    <ul style="color: var(--text-secondary); line-height: 1.8;">
+      <li>Hit area ≥ 44×44px on every touchable.</li>
+      <li>Focus visible on every interactive — no <code>outline: none</code>.</li>
+      <li>Status info conveyed by colour AND text/icon.</li>
+      <li>Reduced motion respected (<code>prefers-reduced-motion: reduce</code>) — this page already honours it.</li>
+      <li>Form fields have programmatic labels via <code>for / id</code> or <code>aria-labelledby</code>.</li>
+      <li>Errors associated via <code>aria-describedby</code>.</li>
+    </ul>
+  </section>
+
+  <!-- ─────────────────────────── CHANGELOG ─────────────────────────── -->
+  <section class="section" id="changelog">
+    <h1>Changelog</h1>
+    <h2>v1.1 · 2026-05-07 — Data viz</h2>
+    <ul style="color: var(--text-secondary); line-height: 1.8;">
+      <li>Added: 4 chart palettes (categorical, sequential, diverging, channel) + delta semantics + grid tokens.</li>
+      <li>Added: 10 chart components — Headline Number, Cohort Table, Horizontal Bar, Vertical Bar, Trend Line, Inline Trend Mark, Sequential Heatmap, Donut, Stat Card Grid, Legend.</li>
+      <li>Added: full state coverage on every chart — default / loading / empty / error.</li>
+      <li>Added: Mobile component set (14 sets).</li>
+    </ul>
+    <h2>v1.0 · 2026-04-21 — Phase 1 foundations</h2>
+    <ul style="color: var(--text-secondary); line-height: 1.8;">
+      <li>Initial release: tokens, primitives, semantic tokens (light + dark), type ramp, spacing/radius/shadow.</li>
+      <li>Components: Button, Input, Chip, Card, Nudge, Toast, Composer, Email · Shared Session.</li>
+      <li>Voice rules, refusal grammar, accessibility baseline.</li>
+    </ul>
+  </section>
+
+  <!-- ─────────────────────────── INSTALL ─────────────────────────── -->
+  <section class="section" id="install">
+    <h1>Install</h1>
+    <p class="lede">Drop <code>tokens.css</code> into the document head and start consuming Tier 2 / Tier 3 custom properties. This file is the entire system in one HTML — save it locally for offline reference.</p>
+    <table class="props">
+      <thead><tr><th>Step</th><th>What</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Tokens</td><td>Copy this file's CSS (everything inside <code>&lt;style&gt;</code>) into <code>tokens.css</code>, or use this file as-is.</td></tr>
+        <tr><td>2 · Dark mode</td><td>Set <code>data-theme="dark"</code> on the <code>&lt;html&gt;</code> element. All semantic tokens switch in lockstep.</td></tr>
+        <tr><td>3 · RTL</td><td>Set <code>dir="rtl"</code> on the <code>&lt;html&gt;</code> element. Logical properties handle the rest.</td></tr>
+        <tr><td>4 · Figma</td><td>Enable "aiRA Design System v1.1" in Figma → Libraries. Components grouped by Web / Mobile / Charts.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  </main>
+</div>
+
+<script>
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('theme-light').classList.toggle('active', t === 'light');
+    document.getElementById('theme-dark').classList.toggle('active', t === 'dark');
+  }
+  function setDir(d) {
+    document.documentElement.setAttribute('dir', d);
+    document.getElementById('dir-ltr').classList.toggle('active', d === 'ltr');
+    document.getElementById('dir-rtl').classList.toggle('active', d === 'rtl');
+  }
+</script>
+</body>
+</html>
